@@ -36,6 +36,10 @@
                     @if (Route::has('register'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Registrar-se</a></li>
                     @endif
+                    @if (Route::has('productes'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
+                    @endif
+                    
                 @else
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
