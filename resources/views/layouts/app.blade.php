@@ -21,10 +21,20 @@
         <div class="collapse navbar-collapse" id="menu">
             {{-- MENÚ DE L'ERP: afegeix-hi un enllaç per cada mòdul que facis --}}
             {{-- Route::has evita que peti si la ruta encara no existeix --}}
+           
             <ul class="navbar-nav me-auto">
-                @if (Route::has('productes.index'))
+              @auth
+      @if (Route::has('productes.index'))
                     <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
                 @endif
+                 
+                @if (Route::has('categories.index'))
+                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
+                @endif
+    {{-- …i el de Categories --}}
+@endauth
+              
+                
             </ul>
 
             {{-- LOGIN / USUARI (igual que el layout de laravel/ui) --}}
@@ -36,10 +46,8 @@
                     @if (Route::has('register'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Registrar-se</a></li>
                     @endif
-                    @if (Route::has('productes'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
-                    @endif
-                    
+                  
+                   
                 @else
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">

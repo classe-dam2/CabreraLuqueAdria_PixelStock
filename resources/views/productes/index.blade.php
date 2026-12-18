@@ -18,6 +18,8 @@
             <th>Nom</th>
             <th>Plataforma</th>
             <th>Preu</th>
+            <th>Categoria</th>
+
         </tr>
         </thead>
         <tbody>
@@ -27,6 +29,7 @@
                 <td>{{ $element->nom }}</td>
                 <td>{{ $element->plataforma }}</td>
                 <td>{{ $element->preu_venda }}€</td>
+                <td>{{ $element->categoria->nom }}</td>
             </tr>
         @empty
             <tr>

@@ -9,7 +9,7 @@ class ProducteController extends Controller
 {
     public function index()
     {
-        $elements = Producte::orderBy('nom')->get();
+        $elements = Producte::with('categoria')->orderBy('nom')->get();
 
         return view('productes.index', compact('elements'));
     }
